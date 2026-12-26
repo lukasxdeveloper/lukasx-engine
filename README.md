@@ -6,6 +6,12 @@
 
 ![CI](https://github.com/lukasxdeveloper/lukasx-engine/actions/workflows/ci.yml/badge.svg)
 
+![Distrito 07 demo: a sports car on a grassy hillside of the procedural island, among low-poly trees and rocks](docs/assets/distrito-07.png)
+
+![LukasX Studio editing the Oficina-Distrito-07 scene: object list on the left, 3D viewport with transform gizmo in the center, inspector on the right](docs/assets/lukasx-studio.png)
+
+![LukasX Engine architecture: LukasX::Core feeds your game through the SDK, the Distrito 07 demo and LukasX Studio; the demo and Studio render through the OpenGL 4.5 LukasX::Renderer; 27 CTest cases test the core headlessly](docs/assets/architecture.svg)
+
 ## Quick start
 
 On Windows, from an **x64 Native Tools Command Prompt for VS** (CMake 3.24+ and MSVC required, see [Requirements](#requirements)):

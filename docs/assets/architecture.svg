@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">LukasX Engine 2.1.0 architecture</title>
+  <desc id="d">LukasX::Core drives three front ends: your own game through the SDK, the Distrito 07 demo and LukasX Studio. The demo and Studio render through LukasX::Renderer (OpenGL 4.5), and the regression suite tests LukasX::Core headlessly with CTest.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#0f1a2b"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#12352f"/>
+      <stop offset="1" stop-color="#102a3a"/>
+    </linearGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7dd3c0"/>
+    </marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8b9bb4"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="718" rx="18" fill="url(#bg)" stroke="#22304a" stroke-width="2"/>
+
+  <!-- header -->
+  <text x="40" y="58" font-size="28" font-weight="700" fill="#f2f6fb">LukasX Engine <tspan fill="#5fd3b6">2.1.0</tspan></text>
+  <text x="40" y="86" font-size="16" fill="#9fb0c8">C++17 &#183; one headless simulation core, an OpenGL 4.5 renderer, and three ways to use them</text>
+  <g font-size="13" font-weight="600">
+    <rect x="905" y="40" width="78" height="28" rx="14" fill="#14263a" stroke="#2b4466"/>
+    <text x="944" y="59" text-anchor="middle" fill="#cfe3f5">C++17</text>
+    <rect x="991" y="40" width="80" height="28" rx="14" fill="#14263a" stroke="#2b4466"/>
+    <text x="1031" y="59" text-anchor="middle" fill="#cfe3f5">CMake</text>
+    <rect x="1079" y="40" width="82" height="28" rx="14" fill="#14263a" stroke="#2b4466"/>
+    <text x="1120" y="59" text-anchor="middle" fill="#cfe3f5">MIT</text>
+  </g>
+
+  <!-- front ends -->
+  <text x="40" y="132" font-size="12" font-weight="700" letter-spacing="1.5" fill="#6f83a3">FRONT ENDS</text>
+
+  <g>
+    <rect x="40" y="146" width="350" height="150" rx="14" fill="#111c2e" stroke="#2c4366" stroke-width="1.5"/>
+    <rect x="40" y="146" width="6" height="150" rx="3" fill="#5fd3b6"/>
+    <text x="66" y="180" font-size="19" font-weight="700" fill="#f2f6fb">Your game</text>
+    <text x="66" y="204" font-size="13.5" fill="#8fa3bf" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#include &lt;lukasx/core.hpp&gt;</text>
+    <text x="66" y="236" font-size="14.5" fill="#c3d0e2">Links <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#9fe8d6">LukasX::Core</tspan> via add_subdirectory</text>
+    <text x="66" y="260" font-size="14.5" fill="#c3d0e2">Headless SDK: no window or GPU needed</text>
+    <text x="66" y="282" font-size="13" fill="#7f93b0">examples/starter</text>
+  </g>
+
+  <g>
+    <rect x="425" y="146" width="350" height="150" rx="14" fill="#111c2e" stroke="#2c4366" stroke-width="1.5"/>
+    <rect x="425" y="146" width="6" height="150" rx="3" fill="#f0b35a"/>
+    <text x="451" y="180" font-size="19" font-weight="700" fill="#f2f6fb">Distrito 07 demo</text>
+    <text x="451" y="204" font-size="13.5" fill="#8fa3bf" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Distrito07.exe &#183; src/main.cpp</text>
+    <text x="451" y="236" font-size="14.5" fill="#c3d0e2">Open-world driving and character demo</text>
+    <text x="451" y="260" font-size="14.5" fill="#c3d0e2">Keyboard, mouse, Xbox controller &#183; EN / PT-BR</text>
+    <text x="451" y="282" font-size="13" fill="#7f93b0">Audio (src/audio.cpp) &#183; PNG / MP4 capture</text>
+  </g>
+
+  <g>
+    <rect x="810" y="146" width="350" height="150" rx="14" fill="#111c2e" stroke="#2c4366" stroke-width="1.5"/>
+    <rect x="810" y="146" width="6" height="150" rx="3" fill="#7aa7ff"/>
+    <text x="836" y="180" font-size="19" font-weight="700" fill="#f2f6fb">LukasX Studio</text>
+    <text x="836" y="204" font-size="13.5" fill="#8fa3bf" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">LukasXStudio.exe &#183; src/editor.cpp</text>
+    <text x="836" y="236" font-size="14.5" fill="#c3d0e2">Windows scene editor: 3D viewport,</text>
+    <text x="836" y="260" font-size="14.5" fill="#c3d0e2">inspector, gizmos, undo/redo</text>
+    <text x="836" y="282" font-size="13" fill="#7f93b0">Dear ImGui UI &#183; save and play in Distrito 07</text>
+  </g>
+
+  <!-- connectors front ends -> libraries -->
+  <path d="M215 296 L215 470" stroke="#7dd3c0" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+  <rect x="150" y="372" width="130" height="24" rx="12" fill="#0b1220" stroke="#2c5a52"/>
+  <text x="215" y="388" text-anchor="middle" font-size="12.5" fill="#9fe8d6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">LukasX::Core</text>
+
+  <path d="M600 296 L600 330" stroke="#7dd3c0" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+  <path d="M985 296 L985 330" stroke="#7dd3c0" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+
+  <!-- renderer -->
+  <text x="425" y="326" font-size="12" font-weight="700" letter-spacing="1.5" fill="#6f83a3">RENDERING</text>
+  <rect x="425" y="334" width="735" height="104" rx="14" fill="#111c2e" stroke="#3a5a8c" stroke-width="1.5"/>
+  <text x="449" y="366" font-size="19" font-weight="700" fill="#f2f6fb">LukasX::Renderer <tspan font-size="14" font-weight="500" fill="#8fa3bf">&#183; src/render.cpp &#183; OpenGL 4.5 core</tspan></text>
+  <g font-size="13.5">
+    <rect x="449" y="384" width="160" height="34" rx="8" fill="#16263d" stroke="#2b4466"/>
+    <text x="529" y="406" text-anchor="middle" fill="#d5e2f2">Forward PBR</text>
+    <rect x="619" y="384" width="190" height="34" rx="8" fill="#16263d" stroke="#2b4466"/>
+    <text x="714" y="406" text-anchor="middle" fill="#d5e2f2">3-cascade shadow maps</text>
+    <rect x="819" y="384" width="150" height="34" rx="8" fill="#16263d" stroke="#2b4466"/>
+    <text x="894" y="406" text-anchor="middle" fill="#d5e2f2">HDR post-process</text>
+    <rect x="979" y="384" width="160" height="34" rx="8" fill="#16263d" stroke="#2b4466"/>
+    <text x="1059" y="406" text-anchor="middle" fill="#d5e2f2">Sky, water, foliage</text>
+  </g>
+
+  <path d="M792 438 L792 470" stroke="#7dd3c0" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+  <text x="806" y="460" font-size="12.5" fill="#9fb0c8">reads simulation state</text>
+
+  <!-- core -->
+  <text x="40" y="464" font-size="12" font-weight="700" letter-spacing="1.5" fill="#6f83a3">SIMULATION CORE</text>
+  <rect x="40" y="474" width="1120" height="128" rx="14" fill="url(#core)" stroke="#2f7a6a" stroke-width="1.8"/>
+  <text x="64" y="508" font-size="20" font-weight="700" fill="#f2f6fb">LukasX::Core <tspan font-size="14" font-weight="500" fill="#a9c9c0">&#183; static library &#183; fixed 120 Hz simulation (ax::FixedStep) &#183; job threads for AI and ragdolls</tspan></text>
+  <g font-size="13.5">
+    <rect x="64" y="526" width="200" height="56" rx="9" fill="#0f2624" stroke="#2f6a5e"/>
+    <text x="164" y="549" text-anchor="middle" fill="#e3f5ef" font-weight="600">Vehicles</text>
+    <text x="164" y="569" text-anchor="middle" fill="#9fc4ba" font-size="12.5">tyres, damage, boats</text>
+
+    <rect x="278" y="526" width="200" height="56" rx="9" fill="#0f2624" stroke="#2f6a5e"/>
+    <text x="378" y="549" text-anchor="middle" fill="#e3f5ef" font-weight="600">Characters</text>
+    <text x="378" y="569" text-anchor="middle" fill="#9fc4ba" font-size="12.5">ragdolls, health, combat</text>
+
+    <rect x="492" y="526" width="200" height="56" rx="9" fill="#0f2624" stroke="#2f6a5e"/>
+    <text x="592" y="549" text-anchor="middle" fill="#e3f5ef" font-weight="600">World and traffic</text>
+    <text x="592" y="569" text-anchor="middle" fill="#9fc4ba" font-size="12.5">island, water, police AI</text>
+
+    <rect x="706" y="526" width="200" height="56" rx="9" fill="#0f2624" stroke="#2f6a5e"/>
+    <text x="806" y="549" text-anchor="middle" fill="#e3f5ef" font-weight="600">Scenes</text>
+    <text x="806" y="569" text-anchor="middle" fill="#9fc4ba" font-size="12.5">.lxscene files</text>
+
+    <rect x="920" y="526" width="216" height="56" rx="9" fill="#0f2624" stroke="#2f6a5e"/>
+    <text x="1028" y="549" text-anchor="middle" fill="#e3f5ef" font-weight="600">Projects</text>
+    <text x="1028" y="569" text-anchor="middle" fill="#9fc4ba" font-size="12.5">.lxproj files</text>
+  </g>
+
+  <!-- tests -->
+  <path d="M600 640 L600 604" stroke="#8b9bb4" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#am)"/>
+  <rect x="40" y="640" width="1120" height="52" rx="12" fill="#111c2e" stroke="#2c4366" stroke-width="1.5" stroke-dasharray="0"/>
+  <text x="64" y="672" font-size="16" font-weight="700" fill="#f2f6fb">Deterministic regression suite</text>
+  <text x="330" y="672" font-size="14.5" fill="#c3d0e2">27 CTest cases link <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#9fe8d6">LukasX::Core</tspan> headlessly &#183; simulation, vehicles, ragdolls, traffic, water, scenes, SDK</text>
+  <text x="1136" y="672" text-anchor="end" font-size="13" fill="#7f93b0"></text>
+</svg>
