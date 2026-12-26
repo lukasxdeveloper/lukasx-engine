@@ -1,10 +1,47 @@
 # LukasX Engine 2.1.0
 
-**LukasX Engine** is a C++17 / OpenGL 4.5 3D game engine by **LukasX Games**, built around a fixed 120 Hz simulation, physically based rendering and a procedural open-world island. **Distrito 07** is its playable demo, and **LukasX Studio** is its graphical scene editor.
+**LukasX Engine** is a C++17 / OpenGL 4.5 3D game engine by **LukasX Games**. It gives you a ready-made open-world driving and character simulation (fixed 120 Hz physics, vehicles, ragdolls, traffic, police, water and a procedural island) that you can play as the **Distrito 07** demo, edit visually in **LukasX Studio**, or link into your own game through the `LukasX::Core` SDK.
 
 [Website](https://lukasxgames.vercel.app/lukasx-engine/) · [SDK guide](docs/SDK.md) · [LukasX Studio](docs/STUDIO.md) · [Release notes](docs/RELEASE-NOTES.md) · [Distrito 07 guide](docs/DISTRITO-07.md) · [Performance](docs/PERFORMANCE.md) · [MIT License](LICENSE)
 
 ![CI](https://github.com/lukasxdeveloper/lukasx-engine/actions/workflows/ci.yml/badge.svg)
+
+## Quick start
+
+On Windows, from an **x64 Native Tools Command Prompt for VS** (CMake 3.24+ and MSVC required, see [Requirements](#requirements)):
+
+```powershell
+git clone https://github.com/lukasxdeveloper/lukasx-engine.git
+cd lukasx-engine
+cmake -S . -B build -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+Then run `jogar.cmd` to play Distrito 07, or `Abrir-LukasX-Studio.cmd` to open the scene editor. `build.cmd` does the same configure and build in one step.
+
+## Quick usage example
+
+Drive the simulation from your own C++ program with the headless SDK (no window or GPU needed):
+
+```cpp
+#include <lukasx/core.hpp>
+
+int main() {
+    ax::Game game;
+    ax::Input input;
+    ax::FixedStep clock;
+
+    for (int frame = 0; frame < 600; ++frame) {   // about 5 seconds at 120 Hz
+        clock.addFrame(1.0 / 120.0);
+        while (clock.nextTick()) {
+            game.tick(input);                    // one fixed 120 Hz simulation step
+        }
+    }
+}
+```
+
+Build it by adding the engine with `add_subdirectory` and linking `LukasX::Core`; see [Use as an SDK](#use-as-an-sdk) and `examples/starter`.
 
 ## Features
 
