@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-msvc:
+    name: Windows x64 / MSVC
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure (demo, Studio editor, renderer and tests)
+        run: >
+          cmake -S . -B build -A x64
+          -DLUKASX_BUILD_DEMO=ON
+          -DLUKASX_BUILD_EDITOR=ON
+          -DLUKASX_BUILD_RENDERER=ON
+          -DLUKASX_BUILD_TESTS=ON
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Run regression tests
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Build and test the starter SDK example
+        shell: pwsh
+        run: |
+          cmake -S examples/starter -B build-starter -A x64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build-starter --config Release --parallel
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ctest --test-dir build-starter -C Release --output-on-failure
+          exit $LASTEXITCODE

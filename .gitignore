@@ -1,0 +1,71 @@
+# Build directories
+/build/
+/build-*/
+/build-anterior/
+/out/
+/bin/
+/cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+CTestTestfile.cmake
+install_manifest.txt
+compile_commands.json
+Testing/
+_deps/
+
+# Compiled objects and binaries
+*.exe
+*.dll
+*.so
+*.dylib
+*.pdb
+*.obj
+*.o
+*.lib
+*.a
+*.ilk
+*.exp
+*.idb
+*.ipch
+*.res
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+*.aps
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Visual Studio Code and other editors
+.vscode/
+*.code-workspace
+.idea/
+*.swp
+*~
+
+# Runtime output, captures and benchmarks
+/capturas/
+/Capturas/
+/benchmarks/
+/Downloads/
+*.mp4
+*.log
+
+# Distribution archives (vendored dependency archives are tracked on purpose)
+*.zip
+!/vendor/*.zip
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
